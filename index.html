@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicare Clinic - Your Health Is Our Priority</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- Variables --- */
+        :root {
+            --primary-color: #007BFF; /* Bright Blue */
+            --secondary-color: #0056b3; /* Darker Blue */
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+            --white-bg: #ffffff;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- Base Styles --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Headings */
+        h1, h2, h3 {
+            margin-bottom: 0.5em;
+            font-weight: 700;
+        }
+
+        h2 {
+            text-align: center;
+            color: var(--secondary-color);
+            margin-bottom: 40px;
+            font-size: 2.2em;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white-bg);
+            padding: 10px 25px;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px; /* Pill shape for modern look */
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        /* --- Header & Navigation --- */
+        .header {
+            background-color: var(--white-bg);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            color: var(--primary-color);
+            font-size: 28px;
+            font-weight: 900;
+            margin: 0;
+        }
+
+        .navbar a {
+            color: var(--text-color);
+            text-decoration: none;
+            margin-left: 25px;
+            padding: 5px 0;
+            transition: color 0.3s ease;
+        }
+
+        .navbar a:hover {
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none; /* Hidden on desktop */
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--primary-color);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background-color: var(--light-bg);
+            padding: 100px 0;
+        }
+
+        .hero .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 50%;
+        }
+
+        .hero h2 {
+            font-size: 3.5em;
+            color: var(--primary-color);
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            margin-bottom: 30px;
+        }
+
+        .hero-image {
+            max-width: 45%;
+        }
+
+        .image-placeholder {
+            height: 300px;
+            width: 100%;
+            background-color: var(--primary-color);
+            background-image: linear-gradient(135deg, #007BFF 0%, #0056b3 100%);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white-bg);
+            font-style: italic;
+            font-size: 0.9em;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* --- Sections --- */
+        section {
+            padding: 80px 0;
+        }
+
+        section:nth-child(odd) {
+            background-color: var(--light-bg);
+        }
+
+        /* --- Services Section --- */
+        .service-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .services .card {
+            background-color: var(--white-bg);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            width: 280px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .services .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .services .card i {
+            font-size: 48px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .services .card h3 {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        /* --- Doctors Section --- */
+        .doctor-cards {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .doctor-card {
+            background-color: var(--white-bg);
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            width: 300px;
+        }
+
+        .doc-image {
+            background-color: var(--light-bg);
+            height: 250px;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-style: italic;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .doctor-card h3 {
+            margin-top: 15px;
+            color: var(--primary-color);
+        }
+
+        .doctor-card p {
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        /* --- Contact Section --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 40px;
+            background-color: var(--white-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+        }
+
+        .contact-form button {
+            width: 100%;
+        }
+
+        /* --- Appointment Popup (Modal) --- */
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.6); /* Darker overlay */
+            padding-top: 60px;
+        }
+
+        .modal-content {
+            background-color: var(--white-bg);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: var(--shadow);
+            position: relative;
+            animation: fadeIn 0.3s;
+        }
+        
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        .modal-content h3 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            color: #aaa;
+            font-size: 30px;
+            font-weight: bold;
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            cursor: pointer;
+        }
+
+        .close-btn:hover,
+        .close-btn:focus {
+            color: var(--secondary-color);
+        }
+
+        #appointment-form input,
+        #appointment-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+            display: block;
+        }
+
+        #appointment-form button {
+            width: 100%;
+        }
+
+        /* --- Footer --- */
+        .footer {
+            background-color: var(--secondary-color);
+            color: var(--white-bg);
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 0;
+        }
+
+        /* --- Responsive Design --- */
+
+        @media (max-width: 992px) {
+            .navbar {
+                display: none; /* Hide main menu */
+                flex-direction: column;
+                position: absolute;
+                top: 70px; /* Below header */
+                left: 0;
+                width: 100%;
+                background-color: var(--white-bg);
+                box-shadow: var(--shadow);
+                padding: 10px 0;
+            }
+
+            .navbar.active {
+                display: flex; /* Show when active */
+            }
+
+            .navbar a {
+                margin: 0;
+                padding: 15px 20px;
+                border-bottom: 1px solid var(--light-bg);
+            }
+            
+            .appointment-btn {
+                margin-left: 15px;
+            }
+
+            .menu-toggle {
+                display: block; /* Show hamburger icon */
+            }
+
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content, .hero-image {
+                max-width: 100%;
+            }
+
+            .hero h2 {
+                font-size: 2.5em;
+                text-align: center;
+            }
+
+            .service-cards, .doctor-cards {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .services .card, .doctor-card {
+                width: 90%;
+                max-width: 350px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header .container {
+                padding: 10px 15px;
+            }
+            
+            .logo {
+                font-size: 24px;
+            }
+
+            .appointment-btn {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+
+            .hero {
+                padding: 60px 0;
+            }
+
+            .hero h2 {
+                font-size: 2em;
+            }
+
+            section {
+                padding: 40px 0;
+            }
+            
+            .modal-content {
+                margin: 15% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">Medicare Clinic</h1>
+            <nav class="navbar" id="main-navbar">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#doctors">Doctors</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <button class="btn appointment-btn" onclick="openAppointmentPopup()">Book Appointment</button>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h2>Your Health Is Our Priority</h2>
+                    <p>Providing compassionate and high-quality medical services for you and your family. We are dedicated to your well-being through professional care and advanced technology.</p>
+                    <button class="btn hero-cta" onclick="openAppointmentPopup()">Book Appointment</button>
+                </div>
+                <div class="hero-image">
+                    <div class="image-placeholder">
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="services" class="services">
+            <div class="container">
+                <h2>Our Services</h2>
+                <div class="service-cards">
+                    <div class="card">
+                        <i class="fas fa-notes-medical"></i>
+                        <h3>General Checkups</h3>
+                        <p>Routine physical exams and preventative care to monitor your health.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-heartbeat"></i>
+                        <h3>Cardiology</h3>
+                        <p>Expert diagnosis and treatment for heart and circulatory system conditions.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-tooth"></i>
+                        <h3>Dental Care</h3>
+                        <p>Comprehensive dental services, from cleaning to complex procedures.</p>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-vials"></i>
+                        <h3>Laboratory Test</h3>
+                        <p>Accurate and timely lab testing for blood, urine, and other samples.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="doctors" class="doctors">
+            <div class="container">
+                <h2>Meet Our Specialists</h2>
+                <div class="doctor-cards">
+                    <div class="doctor-card">
+                        <div class="doc-image">
+                            
+
+[Image of a male General Practitioner]
+
+                        </div>
+                        <h3>Dr. Alex Johnson</h3>
+                        <p>General Practitioner</p>
+                    </div>
+                    <div class="doctor-card">
+                        <div class="doc-image">
+                            
+
+[Image of a female Cardiologist]
+
+                        </div>
+                        <h3>Dr. Sarah Chen</h3>
+                        <p>Cardiologist</p>
+                    </div>
+                    <div class="doctor-card">
+                        <div class="doc-image">
+                            
+                        </div>
+                        <h3>Dr. Ben Miller</h3>
+                        <p>Dental Specialist</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Get in Touch</h2>
+                <form class="contact-form" onsubmit="handleContactSubmit(event)">
+                    <input type="text" id="contact-name" placeholder="Full Name" required>
+                    <input type="email" id="contact-email" placeholder="Email Address" required>
+                    <textarea id="contact-message" placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <div id="appointment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAppointmentPopup()">&times;</span>
+            <h3>Book Your Appointment</h3>
+            <form id="appointment-form" onsubmit="handleAppointmentSubmit(event)">
+                <input type="text" id="fullname" placeholder="Full Name" required>
+                <input type="tel" id="phone" placeholder="Phone Number" required>
+                <select id="service" required>
+                    <option value="" disabled selected>Select Service</option>
+                    <option value="checkup">General Checkups</option>
+                    <option value="cardiology">Cardiology</option>
+                    <option value="dental">Dental Care</option>
+                    <option value="lab">Laboratory Test</option>
+                </select>
+                <button type="submit" class="btn">Submit Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Medicare Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Get the mobile menu toggle and the navbar
+            const menuToggle = document.getElementById('mobile-menu');
+            const navbar = document.getElementById('main-navbar');
+
+            // Toggle the mobile menu when the icon is clicked
+            if (menuToggle && navbar) {
+                menuToggle.addEventListener('click', () => {
+                    navbar.classList.toggle('active');
+                });
+            }
+
+            // Close the mobile menu when a navigation link is clicked
+            const navLinks = document.querySelectorAll('.navbar a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    // Check if the mobile menu is open before closing it
+                    if (navbar.classList.contains('active')) {
+                        navbar.classList.remove('active');
+                    }
+                });
+            });
+        });
+
+        // --- Appointment Popup Functions ---
+
+        const appointmentModal = document.getElementById('appointment-modal');
+
+        /**
+         * Opens the appointment popup modal.
+         */
+        function openAppointmentPopup() {
+            appointmentModal.style.display = 'block';
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        /**
+         * Closes the appointment popup modal.
+         */
+        function closeAppointmentPopup() {
+            appointmentModal.style.display = 'none';
+            document.body.style.overflow = 'auto'; // Re-enable background scrolling
+        }
+
+        // Close the modal if the user clicks anywhere outside of the modal content
+        window.onclick = function(event) {
+            if (event.target == appointmentModal) {
+                closeAppointmentPopup();
+            }
+        }
+
+        /**
+         * Handles the submission of the appointment form (simulated).
+         */
+        function handleAppointmentSubmit(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            const fullName = document.getElementById('fullname').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+
+            console.log('--- Appointment Submitted ---');
+            console.log(`Name: ${fullName}`);
+            console.log(`Phone: ${phone}`);
+            console.log(`Service: ${service}`);
+            console.log('-----------------------------');
+
+            alert(`Thank you, ${fullName}! Your appointment for ${service.toUpperCase()} has been submitted. We will call you soon.`);
+            
+            closeAppointmentPopup();
+            event.target.reset(); // Clear the form fields
+        }
+
+        /**
+         * Handles the submission of the contact form (simulated).
+         */
+        function handleContactSubmit(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const message = document.getElementById('contact-message').value;
+
+            console.log('--- Contact Form Submitted ---');
+            console.log(`Name: ${name}`);
+            console.log(`Email: ${email}`);
+            console.log(`Message: ${message}`);
+            console.log('------------------------------');
+
+            alert(`Thank you, ${name}! Your message has been sent. We will respond to ${email} shortly.`);
+            
+            event.target.reset(); // Clear the form fields
+        }
+
+    </script>
+</body>
+</html>
